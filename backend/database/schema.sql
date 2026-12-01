@@ -1,0 +1,106 @@
+-- Personal Portfolio MySQL Schema
+-- Compatible with MySQL 8.0+ and Cloud MySQL providers
+
+CREATE DATABASE IF NOT EXISTS vishnu_portfolio
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE vishnu_portfolio;
+
+CREATE TABLE IF NOT EXISTS admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(60) NOT NULL UNIQUE,
+  email VARCHAR(120) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS about_info (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  hero_heading VARCHAR(255) NOT NULL,
+  hero_subtitle VARCHAR(255) NOT NULL,
+  hero_intro TEXT NOT NULL,
+  interests JSON NOT NULL,
+  bio TEXT NOT NULL,
+  education_degree VARCHAR(150) NOT NULL,
+  college VARCHAR(180) NOT NULL,
+  cgpa VARCHAR(30) NOT NULL,
+  location VARCHAR(120) NOT NULL,
+  current_status VARCHAR(80) NOT NULL,
+  github_url VARCHAR(255) DEFAULT '',
+  linkedin_url VARCHAR(255) DEFAULT '',
+  email VARCHAR(150) DEFAULT '',
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS education (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  degree VARCHAR(180) NOT NULL,
+  institution VARCHAR(200) NOT NULL,
+  location VARCHAR(120) DEFAULT '',
+  period VARCHAR(80) NOT NULL,
+  score VARCHAR(80) DEFAULT '',
+  description TEXT,
+  display_order INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS skills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  category VARCHAR(60) NOT NULL,
+  proficiency TINYINT UNSIGNED NOT NULL DEFAULT 80,
+  display_order INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_skills_category (category)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS projects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(180) NOT NULL,
+  summary VARCHAR(300) NOT NULL,
+  description TEXT NOT NULL,
+  tech_stack JSON NOT NULL,
+  github_url VARCHAR(255) DEFAULT '',
+  live_url VARCHAR(255) DEFAULT '',
+  accent_color VARCHAR(40) DEFAULT 'blue',
+  featured BOOLEAN DEFAULT TRUE,
+  display_order INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS certifications (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  issuer VARCHAR(180) NOT NULL,
+  score VARCHAR(60) DEFAULT '',
+  issue_date VARCHAR(60) DEFAULT '',
+  credential_url VARCHAR(255) DEFAULT '',
+  description TEXT,
+  display_order INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS achievements (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(200) NOT NULL,
+  event_name VARCHAR(180) NOT NULL,
+  organizer VARCHAR(180) NOT NULL,
+  position VARCHAR(80) DEFAULT '',
+  year VARCHAR(30) DEFAULT '',
+  description TEXT,
+  display_order INT DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(150) NOT NULL,
+  subject VARCHAR(200) NOT NULL,
+  message TEXT NOT NULL,
+  is_read BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_contact_created (created_at DESC)
+) ENGINE=InnoDB;
